@@ -16,6 +16,9 @@ jobs:
           msystem: UCRT64
           update: true
           install: mingw-w64-ucrt-x86_64-gcc
-      - name: Compile Windows executable
+      - name: Build MINI server and terminal client
         shell: msys2 {0}
-        run: gcc -std=c11 -Wall -Wextra -Wpedantic -O2 src/mini_redis.c -o mini-redis.exe -lws2_32
+        run: gcc src/main.c -o mini.exe -Wall -Wextra -lws2_32
+      - name: Build MINI Windows GUI
+        shell: msys2 {0}
+        run: gcc src/gui.c -o mini_gui.exe -Wall -Wextra -lws2_32 -mwindows
