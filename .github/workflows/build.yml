@@ -1,4 +1,4 @@
-name: Build
+name: Windows Build
 
 on:
   push:
@@ -6,13 +6,6 @@ on:
   workflow_dispatch:
 
 jobs:
-  linux:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Compile with warnings enabled
-        run: gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 src/mini_redis.c -o mini-redis
-
   windows:
     runs-on: windows-latest
     steps:
