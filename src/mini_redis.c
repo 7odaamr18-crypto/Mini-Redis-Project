@@ -274,8 +274,8 @@ static int start_server(unsigned short port) {
         char line[LINE_MAX], response[LINE_MAX];
         while (receive_line(client, line, sizeof line) >= 0) {
             int keep = execute_command(line, response, sizeof response);
-            strcat(response, "\n");
-            if (!send_all(client, response, strlen(response)) || !keep) break;
+            if (!send_all(client, response, strlen(response)) ||
+                !send_all(client, "\n", 1) || !keep) break;
         }
         CLOSE_SOCKET(client);
         printf("Client disconnected.\n");
@@ -320,8 +320,7 @@ static int start_client(const char *host, unsigned short port) {
         if (!fgets(line, sizeof line, stdin)) break;
         trim(line);
         if (!*line) continue;
-        strcat(line, "\n");
-        if (!send_all(sock, line, strlen(line))) break;
+        if (!send_all(sock, line, strlen(line)) || !send_all(sock, "\n", 1)) break;
         if (receive_line(sock, response, sizeof response) < 0) break;
         printf("%s\n", response);
         if (strcmp(response, "BYE") == 0) break;
